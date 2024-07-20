@@ -1,7 +1,5 @@
 Welcome to the toqito wiki!
 
-Welcome to the toqito wiki!
-
 **Mission**: Enable scientists to discover new results in quantum information theory via sophisticated software.
 
 **Objective**: To act as the primary software arsenal for tackling numerical problems pertaining to quantum states, channels, and measurements in quantum information theory.

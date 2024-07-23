@@ -6,7 +6,7 @@ Welcome to the toqito wiki!
 
 **Contributing**: Consult the [contribution guide](https://toqito.readthedocs.io/en/latest/getting_started.html#contributing) for instructions on how to help improve the toqito project and accelerate our numerical tools for this field.
 
-# 2024 Roadmap
+# 2024-2025 Roadmap
 
 ## Goals
 

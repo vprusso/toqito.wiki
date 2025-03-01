@@ -85,32 +85,6 @@ a feature that is not currently showcased.
 
 ---
 
-### Project Title: Benchmarking and Profiling
-
-**Project Description**: 
-
-pvlib python has a small set of benchmarks (see
-[here](https://github.com/pvlib/pvlib-python/tree/master/benchmarks) and
-[here](https://pvlib.github.io/pvlib-benchmarks/)) to test how long various models take to execute and whether
-performance is improving or slowing down. However, only a small fraction of the package is currently benchmarked. Solar
-power simulation often requires analyzing very long (multi-year) or high-resolution (sub-hour) time-series, therefore
-benchmarking performance and profiling is important to analysts. The goal of this project is to implement a broader and
-more cohesive set of [AirSpeed Velocity (asv) benchmarks](https://asv.readthedocs.io/en/stable/) to measure and record
-performance over time, and to identify bottlenecks for improvement.
-
-**Expected Outcomes**: One or more toqito modules is fully covered by asv benchmarks
-
-**Skills Required / Preferred**: some python required, curiosity, desire to learn, knowledge of asv, profiling, or benchmarks desirable
-
-**Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
-[purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
-
-**Length**: 175 hours
-
-**Difficulty**: Medium
-
----
-
 ### Project Title: Tools for Quantum State Distinguishability and Exclusion
 **Project Description**: toqito currently has modules to investigatge the subdomains of quantum state distinguishability
 (`ppt_distinguishability.py`, `state_distinguishability.py`, `is_distinguishable.py`) and quantum state exclusion

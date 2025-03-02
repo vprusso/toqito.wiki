@@ -42,8 +42,7 @@ The application period for GSoC 2025 is March 24 - April 8.
 ## Ideas
 
 Below is a list of ideas that could make good GSoC projects, depending on the applicant.  Applicants are welcome to
-submit proposals for other project ideas, but we strongly encourage you to discuss your project idea with us before you
-submit your proposal. To get feedback on a project idea, or a draft proposal, please start a new thread in the toqito
+submit proposals for other project ideas, but we strongly encourage you to discuss your idea with us before submitting your proposal. To get feedback on a project idea, or a draft proposal, please start a new thread in the toqito
 [Discord channel](https://discord.gg/eNmfDMGk).
 
 ---
@@ -52,7 +51,7 @@ submit your proposal. To get feedback on a project idea, or a draft proposal, pl
 
 **Project Description**: 
 
-The example gallery should be a collection of stand-alone python scripts showing examples of using toqito to showcase
+The example gallery should be a collection of stand-alone Python scripts showing examples of using toqito to showcase
 various use cases in quantum information theory research. Most topics have only one or two examples that only cover a
 small part of the relevant toqito functionality. This project's goal is to create an examples page with tiled thumbnails
 that link to specific examples and to additional add new examples in one or more gallery topic areas.  Proposals for any
@@ -82,6 +81,28 @@ a feature that is not currently showcased.
 **Length**: 175 hours
 
 **Difficulty**: Easy
+
+---
+
+### Project Title: Benchmarking and Profiling
+
+**Project Description**: 
+
+Create a set of benchmarks to test how long various models take to execute and whether performance is improving or
+slowing down. The goal of this project is to implement a broad and more cohesive set of benchmarks to measure and record
+performance over time, and to identify bottlenecks for improvement. We also would want to create a set of benchmarks
+comapred to other quantum software packages (i.e. QETLAB, Ket.jl, Yao.jl, etc.).
+
+**Expected Outcomes**: One or more toqito modules is fully covered by benchmarks
+
+**Skills Required / Preferred**: some Python required, curiosity, desire to learn, knowledge of profiling, or benchmarks desirable
+
+**Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
+[purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
+
+**Length**: 175 hours
+
+**Difficulty**: Medium
 
 ---
 
@@ -115,13 +136,22 @@ quantum information or quantum computing is useful, this can mostly be abstracte
 
 ### Project Title: Numerical analysis of nonlocal and extended nonlocal games
 
-**Project Description**: 
+**Project Description**: toqito currently has modules to study both nonlocal (`nonlocal_games.py`) and extended nonlocal
+games (`extended_nonlocal_games.py`). The goal of this project will be to enhance the functionality (specifically of the
+extended nonlocal game code) and make use of these improvements to apply to solving open questions in the realm of
+extended nonlocal games. As these games are by proxy less well understood then their less general nonlocal game
+counterparts, computational methods will likely prove fruitful to resolving open questions.
 
-**Expected Outcomes**: 
+For instance, there are a number of directions that one could consider numerically as open questions arising from
+[DOI:10.48550/arXiv.1704.07375](https://doi.org/10.48550/arXiv.1704.07375).
+
+**Expected Outcomes**: A set of computational enhancements and additions to the extended nonlocal game module for
+additional performance and applicability. Ideally, numerical methods to resolve open questions in extended
+nonlocal games, and if the student is motivated and inclined, research potential for publication.
 
 **Skills Required / Preferred**: Familiarity with quantum information theory. Strong mathematical background with an
 emphasis on linear algebra. An interest and some level of knowledge on nonlocal games, Bell inequalities, and
-interactive proof systems a bonus.
+interactive proof systems is a bonus.
 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
 [purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
@@ -134,7 +164,9 @@ interactive proof systems a bonus.
 
 ## Mentors
 
-We encourage you to post questions to the `toqito` [issues board](https://github.com/vprusso/toqito/issues) or [Discord channel](https://discord.gg/eNmfDMGk) but if you have a question that you don't want to post publicly, you can also email us directly:
+We encourage you to post questions to the `toqito` [issues board](https://github.com/vprusso/toqito/issues) or the Discord
+channel](https://discord.gg/eNmfDMGk) but if you have a question that you don't want to post publicly, you can also
+email us directly:
 
 1. Vincent Russo <vincentrusso1@gmail.com>
 2. Purva Thakre <purva.athakre@gmail.com>

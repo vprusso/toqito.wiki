@@ -37,7 +37,7 @@ If you have questions, feel free to ask directly on GitHub via the [issues
 board](https://github.com/vprusso/toqito/issues), the [Discord channel](https://discord.gg/eNmfDMGk), or directly via
 the mentor contact info which is at the bottom of this page.
 
-The application period for GSoC 2025 is March 24 - April 8.
+The application period for GSoC 2025 is March 24 - April 8. The full timeline is available at [this link. ](https://developers.google.com/open-source/gsoc/timeline). 
 
 ## Ideas
 

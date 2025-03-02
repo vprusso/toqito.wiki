@@ -76,7 +76,7 @@ a feature that is not currently showcased.
 **Skills Required / Preferred**: some Python required, familiarity with quantum computing and some linear algebra.
 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
-[purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
+[quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
 **Length**: 175 hours
 
@@ -98,7 +98,7 @@ comapred to other quantum software packages (i.e. QETLAB, Ket.jl, Yao.jl, etc.).
 **Skills Required / Preferred**: some Python required, curiosity, desire to learn, knowledge of profiling, or benchmarks desirable
 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
-[purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
+[quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
 **Length**: 175 hours
 
@@ -128,7 +128,7 @@ quantum information or quantum computing is useful, this can mostly be abstracte
 (semidefinite programs) and the quantum information knowledge can be obtained during the internship.
 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
-[purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
+[quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
 **Length**: 350 hours
 
@@ -154,7 +154,7 @@ emphasis on linear algebra. An interest and some level of knowledge on nonlocal 
 interactive proof systems is a bonus.
 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
-[purva.athakre@gmail.com ](mailto:purva.athakre@gmail.com )
+[quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
 **Length**: 350 hours
 
@@ -169,4 +169,4 @@ channel](https://discord.gg/eNmfDMGk) but if you have a question that you don't 
 email us directly:
 
 1. Vincent Russo <vincentrusso1@gmail.com>
-2. Purva Thakre <purva.athakre@gmail.com>
+2. Purva Thakre <quantum.purvat@gmail.com>

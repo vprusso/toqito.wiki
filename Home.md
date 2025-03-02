@@ -6,6 +6,8 @@ Welcome to the toqito wiki!
 
 **Contributing**: Consult the [contribution guide](https://toqito.readthedocs.io/en/latest/getting_started.html#contributing) for instructions on how to help improve the toqito project and accelerate our numerical tools for this field.
 
+Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqito/wiki/GSoC-2025-Projects). 
+
 # 2024 - 2025 Roadmap
 
 ## Goals

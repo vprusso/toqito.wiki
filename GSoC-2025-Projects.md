@@ -17,7 +17,7 @@ NOTE: Applicants no longer need to be currently enrolled students. You can read 
 ## Contributing guide
 
 Please read the [Students contributing guide](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-students.md) on
-the [NumFOCUS GSoC repo](https://github.com/numfocus/gsoc/blob/master/README.md). Also check out the list of pvlib
+the [NumFOCUS GSoC repo](https://github.com/numfocus/gsoc/blob/master/README.md). Also, check out the list of `toqito`
 project ideas below!
 
 Your next steps should be something like this:
@@ -25,8 +25,8 @@ Your next steps should be something like this:
 1. Pick a project idea you find interesting and relevant to your skill set.  The following section has some ideas, but
 you're encouraged to develop the project idea that best fits your interests!
 
-2. Come up with some specific goals for the project.  For example, using the "toqito example gallery" idea below, one
-specific goal might look like "A new example using `toqito` to do XYZ".
+2. Come up with some specific goals for the project.  For example, using the "toqito example gallery" idea below,
+a specific goal might look like "A new example using `toqito` to do XYZ".
 
 3. Use these specific goals to start putting together a proposal draft.
 
@@ -90,10 +90,10 @@ a feature that is not currently showcased.
 
 Create a set of benchmarks to test how long various models take to execute and whether performance is improving or
 slowing down. The goal of this project is to implement a broad and more cohesive set of benchmarks to measure and record
-performance over time, and to identify bottlenecks for improvement. We also would want to create a set of benchmarks
-comapred to other quantum software packages (i.e. QETLAB, Ket.jl, Yao.jl, etc.).
+performance over time and to identify bottlenecks for improvement. We also would want to create a set of benchmarks
+compared to other quantum software packages (i.e. [QETLAB](https://github.com/nathanieljohnston/QETLAB), [Ket.jl](https://github.com/dev-ket/Ket.jl), [Yao.jl](https://github.com/QuantumBFS/Yao.jl), etc.).
 
-**Expected Outcomes**: One or more toqito modules is fully covered by benchmarks
+**Expected Outcomes**: One or more toqito modules are fully covered by benchmarks
 
 **Skills Required / Preferred**: some Python required, curiosity, desire to learn, knowledge of profiling, or benchmarks desirable
 
@@ -107,14 +107,14 @@ comapred to other quantum software packages (i.e. QETLAB, Ket.jl, Yao.jl, etc.).
 ---
 
 ### Project Title: Tools for Quantum State Distinguishability and Exclusion
-**Project Description**: toqito currently has modules to investigatge the subdomains of quantum state distinguishability
+**Project Description**: toqito currently has modules to investigate the subdomains of quantum state distinguishability
 (`ppt_distinguishability.py`, `state_distinguishability.py`, `is_distinguishable.py`) and quantum state exclusion
 (`is_antidistinguishable.py`, `state_exclusion.py`). The goal of this project will be to create a general module that is
 able to take as input an ensemble of quantum states (a set of complex-valued vectors and associated probability vector)
 and to be able to perform various "figure-of-merit" distinguishability and exclusion analyses on the given ensemble.
 
 Many of the tools used to perform these analyses can be performed by semidefinite programs (SDPs). There are many
-solvers in Python (`cvxpy`, `picos`, etc.) that specialize in the mathematical software to implement these optimization
+solvers in Python (`cvxpy`, `picos`, etc.) that specialize in the mathematical software to implement these optimizations
 problems numerically.
 
 **Expected Outcomes**: A complete module that is able to process an ensemble of quantum states and successfully perform
@@ -139,8 +139,8 @@ quantum information or quantum computing is useful, this can mostly be abstracte
 **Project Description**: toqito currently has modules to study both nonlocal (`nonlocal_games.py`) and extended nonlocal
 games (`extended_nonlocal_games.py`). The goal of this project will be to enhance the functionality (specifically of the
 extended nonlocal game code) and make use of these improvements to apply to solving open questions in the realm of
-extended nonlocal games. As these games are by proxy less well understood then their less general nonlocal game
-counterparts, computational methods will likely prove fruitful to resolving open questions.
+extended nonlocal games. As these games are by proxy less well understood than their less general nonlocal game
+counterparts, computational methods will likely prove fruitful in resolving open questions.
 
 For instance, there are a number of directions that one could consider numerically as open questions arising from
 [DOI:10.48550/arXiv.1704.07375](https://doi.org/10.48550/arXiv.1704.07375).

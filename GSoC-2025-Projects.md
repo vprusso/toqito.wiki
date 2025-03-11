@@ -30,11 +30,11 @@ a specific goal might look like "A new example using `toqito` to do XYZ".
 
 3. Use these specific goals to start putting together a proposal draft.
 
-4. Get feedback on your draft by posting a new thread in the toqito [Discord channel](https://discord.gg/eNmfDMGk). It's
+4. Get feedback on your draft by posting a new thread in the toqito [Discord channel](http://discord.unitary.fund/). It's
 okay if the draft is still a work in progress!
 
 If you have questions, feel free to ask directly on GitHub via the [issues
-board](https://github.com/vprusso/toqito/issues), the [Discord channel](https://discord.gg/eNmfDMGk), or directly via
+board](https://github.com/vprusso/toqito/issues), the [toqito Discord channel](http://discord.unitary.fund/), or directly via
 the mentor contact info which is at the bottom of this page.
 
 The application period for GSoC 2025 is March 24 - April 8. The full timeline is available at [this link](https://developers.google.com/open-source/gsoc/timeline). 

@@ -172,3 +172,7 @@ email us directly:
 
 1. Vincent Russo <vincentrusso1@gmail.com>
 2. Purva Thakre <quantum.purvat@gmail.com>
+
+## Supplemental information
+
+If you are a student who meets the GSoC [eligibility criteria](https://summerofcode.withgoogle.com/rules) and have some background and/or interest in quantum computing with some experience in Python programming, please consult the following [contribution checklist](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-students.md#during-the-application-phase) for more information and how to best position your candidacy for contribution to the toqito project under GSoC

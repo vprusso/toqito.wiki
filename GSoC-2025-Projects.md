@@ -43,9 +43,32 @@ The application period for GSoC 2025 is March 24 - April 8. The full timeline is
 
 Below is a list of ideas that could make good GSoC projects, depending on the applicant.  Applicants are welcome to
 submit proposals for other project ideas, but we strongly encourage you to discuss your idea with us before submitting your proposal. To get feedback on a project idea, or a draft proposal, please start a new thread in the toqito
-[Discord channel](https://discord.gg/eNmfDMGk).
+[Discord channel](https://discord.gg/eNmfDMGk) or reach out to us via email (contacts listed below).
 
 ---
+### Project Title: Create a homepage for the toqito project
+
+**Project Description**: 
+
+Probably the most similar project to compare what would be a reasonable goal to would be the official website for the qutip package: [qutip.org](https://qutip.org/).
+
+The "toqito.com" domain (which has been secured and registered) would be used for the official URL to launch the landing page. Some of the primary pieces of the home page should include (but is not limited to) the following:
+
+- A display of the toqito logo on the home page
+- Relevant links to the GitHub repo, documentation, and other relevant resources.
+- An RSS feed for releases (similar to the qutip [download page](https://qutip.org/download.html)).
+- An RSS feed for news and updates (similar to the qutip [news page](https://qutip.org/news.html)).
+
+**Expected Outcomes**: The primary outcome is to create a landing page (similar to the one for qutip) hosted on toqito.com. The website should ideally use minimal dependencies to alleviate the maintenance technical debt of updates, etc. 
+
+**Skills Required / Preferred**: some Python required, knowledge of Git and GitHub. Knowledge of web hosting and how to use frameworks (like the one use for the qutip website). 
+
+**Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
+[quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
+
+**Length**: 175 hours
+
+**Difficulty**: Easy
 
 ### Project Title: Create and add to an example gallery for toqito
 
@@ -54,7 +77,7 @@ submit proposals for other project ideas, but we strongly encourage you to discu
 The example gallery should be a collection of stand-alone Python scripts showing examples of using toqito to showcase
 various use cases in quantum information theory research. Most topics have only one or two examples that only cover a
 small part of the relevant toqito functionality. This project's goal is to create an examples page with tiled thumbnails
-that link to specific examples and to additional add new examples in one or more gallery topic areas.  Proposals for any
+that link to specific examples and to add new examples in one or more gallery topic areas.  Proposals for any
 topic areas are welcome, but here are some gaps that would be great to address:
 
 * New topic: examples of customizing toqito's `ExtendedNonlocalGame` class for use cases associated to quantum key
@@ -73,7 +96,7 @@ as the scope and style of the examples to include on this page.
 be reworked from the existing documentation page, but at least two of the dedicated examples should be new and showcase
 a feature that is not currently showcased.
 
-**Skills Required / Preferred**: some Python required, familiarity with quantum computing and some linear algebra.
+**Skills Required / Preferred**: some Python required, familiarity with quantum computing, and some linear algebra.
 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
 [quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
@@ -109,15 +132,14 @@ compared to other quantum software packages (i.e. [QETLAB](https://github.com/na
 ### Project Title: Tools for Quantum State Distinguishability and Exclusion
 **Project Description**: toqito currently has modules to investigate the subdomains of quantum state distinguishability
 (`ppt_distinguishability.py`, `state_distinguishability.py`, `is_distinguishable.py`) and quantum state exclusion
-(`is_antidistinguishable.py`, `state_exclusion.py`). The goal of this project will be to create a general module that is
-able to take as input an ensemble of quantum states (a set of complex-valued vectors and associated probability vector)
+(`is_antidistinguishable.py`, `state_exclusion.py`). The goal of this project will be to create a general module that can take as input an ensemble of quantum states (a set of complex-valued vectors and associated probability vector)
 and to be able to perform various "figure-of-merit" distinguishability and exclusion analyses on the given ensemble.
 
 Many of the tools used to perform these analyses can be performed by semidefinite programs (SDPs). There are many
 solvers in Python (`cvxpy`, `picos`, etc.) that specialize in the mathematical software to implement these optimizations
 problems numerically.
 
-**Expected Outcomes**: A complete module that is able to process an ensemble of quantum states and successfully perform
+**Expected Outcomes**: A complete module that can process an ensemble of quantum states and successfully perform
 the corresponding optimization problems that cover figures-of-merit including "minimum-error", "unambiguous", etc.
 paradigms of quantum state distinguishability and exclusion. In the ideal case, these tools could be directly applied to
 writing up a paper that focuses on a specific problem in this research domain (contingent on time, expertise, and

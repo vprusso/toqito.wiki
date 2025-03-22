@@ -117,7 +117,7 @@ Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqi
   * [PolynomialSOS.m](https://github.com/nathanieljohnston/QETLAB/blob/master/PolynomialSOS.m)
   * ~~Purity.m~~ ([`state_props/purity.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/purity.py))
   * ~~RandomDensityMatrix.m~~ ([`rand/random_density_matrix.py`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_density_matrix.py))
-  * [RandomGraph.m](https://github.com/nathanieljohnston/QETLAB/blob/master/RandomGraph.m)
+  * ~~[RandomGraph.m](https://github.com/nathanieljohnston/QETLAB/blob/master/RandomGraph.m)~~ (not scoped as we can likely do this in `networkx` if needed).
   * ~~RandomPOVM.m~~ ([`rand/random_povm.py`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_povm.py))
   * [RandomPPTState.m](https://github.com/nathanieljohnston/QETLAB/blob/master/RandomPPTState.m)
   * [RandomProbabilities.m](https://github.com/nathanieljohnston/QETLAB/blob/master/RandomProbabilities.m)

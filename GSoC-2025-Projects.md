@@ -70,6 +70,8 @@ The "toqito.com" domain (which has been secured and registered) would be used fo
 
 **Difficulty**: Easy
 
+---
+
 ### Project Title: Create and add to an example gallery for toqito
 
 **Project Description**: 

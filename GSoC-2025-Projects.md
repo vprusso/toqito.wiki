@@ -56,6 +56,8 @@ The "toqito.com" domain (which has been secured and registered) would be used fo
 
 - A display of the toqito logo on the home page
 - Relevant links to the GitHub repo, documentation, and other relevant resources.
+- `toqito` focused blog
+- An RSS feed for a `toqito` focused blog
 - An RSS feed for releases (similar to the qutip [download page](https://qutip.org/download.html)).
 - An RSS feed for news and updates (similar to the qutip [news page](https://qutip.org/news.html)).
 

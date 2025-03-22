@@ -56,7 +56,7 @@ Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqi
   * ~~DephasingChannel.m~~ ([`channels/dephasing_channel.py`](https://github.com/vprusso/toqito/blob/master/toqito/channels/dephasing.py))
   * ~~DepolarizingChannel.m~~ ([`channels/depolarizing_channel.py`](https://github.com/vprusso/toqito/blob/master/toqito/channels/depolarizing.py))
   * ~~DiamondNorm.m~~ ([`channel_props/diamond_norm.py`](https://github.com/vprusso/toqito/blob/master/toqito/channel_metrics/diamond_norm.py))
-  * [DickeState.m](https://github.com/nathanieljohnston/QETLAB/blob/master/DickeState.m)
+  * ~DickeState.m~ [DickeState.m](https://github.com/nathanieljohnston/QETLAB/blob/master/DickeState.m)
   * [Distinguishability.m](https://github.com/nathanieljohnston/QETLAB/blob/master/Distinguishability.m)
   * ~~DualMap.m~~ ([`channel_ops/dual_channel.py`](https://github.com/vprusso/toqito/blob/master/toqito/channel_ops/dual_channel.py))
   * ~~EntFormation.m~~ ([`state_props/entanglement_of_formation.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/entanglement_of_formation.py))

@@ -40,7 +40,7 @@ Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqi
   * ~~BCSGameValue.m~~ ([`nonlocal_games/nonloca_game.py`](https://github.com/vprusso/toqito/blob/master/toqito/nonlocal_games/nonlocal_game.py))
   * ~~Bell.m~~ ([`states/bell.py`](https://github.com/vprusso/toqito/blob/master/toqito/states/bell.py))
   * [BellInequalityMax.m](https://github.com/nathanieljohnston/QETLAB/blob/master/AbsPPTConstraints.m)
-  * [BellInequalityMaxQubits.m](https://github.com/nathanieljohnston/QETLAB/blob/master/BellInequalityMaxQubits.m) (In progress)
+  * ~~[BellInequalityMaxQubits.m](https://github.com/nathanieljohnston/QETLAB/blob/master/BellInequalityMaxQubits.m)~~
   * ~~BrauerStates.m~~ ([`states/brauer.py`](https://github.com/vprusso/toqito/blob/master/toqito/states/brauer.py))
   * ~~BreuerStates.m~~ ([`states/breuer.py`](https://github.com/vprusso/toqito/blob/master/toqito/states/breuer.py))
   * ~~CBNorm.m~~ ([`channel_metrics/completely_bounded_trace_norm.py`](https://github.com/vprusso/toqito/blob/master/toqito/channel_metrics/completely_bounded_trace_norm.py))

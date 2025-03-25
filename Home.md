@@ -47,7 +47,7 @@ Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqi
   * [ChannelDistinguishability.m](https://github.com/nathanieljohnston/QETLAB/blob/master/ChannelDistinguishability.m)
   * ~~ChessboardState.m~~ ([`states/chessboard.py`](https://github.com/vprusso/toqito/blob/master/toqito/states/chessboard.py))
   * ~~ChoiMap.m~~ ([`channels/choi.py`](https://github.com/vprusso/toqito/blob/master/toqito/channels/choi.py))
-  * [ChoiMatrix.m](https://github.com/nathanieljohnston/QETLAB/blob/master/ChoiMatrix.m)
+  * ~~[ChoiMatrix.m](https://github.com/nathanieljohnston/QETLAB/blob/master/ChoiMatrix.m)~~
   * ~~[CliqueNumber.m](https://github.com/nathanieljohnston/QETLAB/blob/master/CliqueNumber.m)~~ (not scoped, `networkx` already provides this functionality).
   * [Commutant.m](https://github.com/nathanieljohnston/QETLAB/blob/master/Commutant.m)
   * ~~[ComplementaryMap.m](https://github.com/nathanieljohnston/QETLAB/blob/master/ComplementaryMap.m)~~ ([`channel_ops/complimentary_channel.py`](https://github.com/vprusso/toqito/blob/master/toqito/channel_ops/complimentary_channel.py))

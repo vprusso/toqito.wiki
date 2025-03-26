@@ -6,12 +6,14 @@ theory. We are participating in the [2025 Google Summer of Code
 application](https://github.com/numfocus/gsoc/blob/master/README.md). Please help us improve and extend these
 capabilities, and learn about quantum computing in the process!
 
+> **_NOTE:_** As more than [15 projects are participating](https://github.com/numfocus/gsoc/blob/master/README.md#organizations-confirmed-under-numfocus-umbrella) in GSoC through NumFOCUS, please remember to include the name 'toqito' in your proposal title (and the submission file name) so that we can easily search for your proposal.
+
 GSoC aims to help get people started in the open-source world.  However, `toqito` aims to recruit new long-term
 contributors/maintainers.  Because `toqito` is for a relatively niche scientific/engineering topic, **we are doubtful to
 accept a proposal from anyone without some background in quantum computing**.  Without some relevant background,
 completing a meaningful project in the period allowed by the GSoC program will be challenging.
 
-NOTE: Applicants no longer need to be currently enrolled students. You can read more about eligibility
+> **_NOTE:_** Applicants no longer need to be currently enrolled students. You can read more about eligibility
 [here](https://summerofcode.withgoogle.com/get-started).
 
 ## Contributing guide

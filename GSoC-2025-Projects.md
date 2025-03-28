@@ -107,9 +107,9 @@ a feature that is not currently showcased.
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
 [quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
-**Length**: 175 hours
+**Length**: 225 hours
 
-**Difficulty**: Easy
+**Difficulty**: Medium
 
 ---
 

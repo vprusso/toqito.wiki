@@ -120,7 +120,7 @@ a feature that is not currently showcased.
 Create a set of benchmarks to test how long various models take to execute and whether performance is improving or
 slowing down. The goal of this project is to implement a broad and more cohesive set of benchmarks to measure and record
 performance over time and to identify bottlenecks for improvement. We also would want to create a set of benchmarks
-compared to other quantum software packages (i.e. [QETLAB](https://github.com/nathanieljohnston/QETLAB), [Ket.jl](https://github.com/dev-ket/Ket.jl), [qutipy](https://github.com/sumeetkhatri/QuTIpy), [Yao.jl](https://github.com/QuantumBFS/Yao.jl), etc.).
+compared to other quantum software packages (i.e. [QETLAB](https://github.com/nathanieljohnston/QETLAB), [Ket.jl](https://github.com/dev-ket/Ket.jl), [qutipy](https://github.com/sumeetkhatri/QuTIpy), [QUBIT4MATLAB](https://www.gtoth.eu/qubit4matlab.html), [Yao.jl](https://github.com/QuantumBFS/Yao.jl), etc.).
 
 **Expected Outcomes**: One or more toqito modules are fully covered by benchmarks
 

@@ -122,6 +122,8 @@ slowing down. The goal of this project is to implement a broad and more cohesive
 performance over time and to identify bottlenecks for improvement. We also would want to create a set of benchmarks
 compared to other quantum software packages (i.e. [QETLAB](https://github.com/nathanieljohnston/QETLAB), [Ket.jl](https://github.com/dev-ket/Ket.jl), [qutipy](https://github.com/sumeetkhatri/QuTIpy), [QUBIT4MATLAB](https://www.gtoth.eu/qubit4matlab.html), [Yao.jl](https://github.com/QuantumBFS/Yao.jl), etc.).
 
+Another good example of an auxiliary project that does benchmarking in a Python project is the [ucc-benchmarking](https://github.com/unitaryfoundation/ucc-bench) project (which benchmarks against [ucc](https://github.com/unitaryfoundation/ucc)). We would want to leverage the same set of benchmarking features, for instance, something [like this](https://github.com/unitaryfoundation/ucc-bench/pull/8#issuecomment-2778715033) that gives an automated overview of benchmarks would be ideal to include.
+
 **Expected Outcomes**: One or more toqito modules are fully covered by benchmarks
 
 **Skills Required / Preferred**: some Python required, curiosity, desire to learn, knowledge of profiling, or benchmarks desirable

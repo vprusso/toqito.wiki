@@ -4,7 +4,8 @@ This page contains a collection of potential candidate open problems in quantum 
 
 ## The antidistinguishability conjecture
 
-**Description**: The antidistinguishability conjecture is a question about a certain property of a collection of quantum states.
+### Description:
+The antidistinguishability conjecture is a question about a certain property of a collection of quantum states.
 
 *Conjecture* [[Havlíček-Barret (2020)](https://arxiv.org/abs/1911.01927)]:
 
@@ -15,12 +16,12 @@ $$ |\langle \psi_i | \psi_j \rangle| \leq \frac{n-2}{n-1} $$
 
 for all $i \neq j$.
 
-**Status**: Solved ([arXiv:2206.08313](https://arxiv.org/abs/2206.08313), [blog](https://vprusso.github.io/posts/antidist_conjecture/), [code](https://github.com/vprusso/antidist)).
+### Status: ✅ 
+Solved ([arXiv:2206.08313](https://arxiv.org/abs/2206.08313), [blog](https://vprusso.github.io/posts/antidist_conjecture/), [code](https://github.com/vprusso/antidist)).
 
 ## The two-copy problem
 
-**Description**:
-
+### Description:
 Let $n$ be an integer, let $\mathcal{X}$ be a complex Euclidean space, let $\rho_i \in \text{D}(\mathcal{X})$ be a
 pure quantum state represented as a density operator, and let
 
@@ -33,9 +34,8 @@ $$ \eta^{\otimes 2} = \left(\left(\frac{1}{n}, \rho_1 \otimes \rho_1\right), \ld
 
 *Question*: Does there exist an ensemble $\eta^{\otimes 2}$ such that the optimal LOCC, PPT, or SEP values is strictly less than $1$? 
 
-More information: ([blog](https://vprusso.github.io/posts/two_copy_problem/))
-
-**Approach**: One possible approach would be to randomly generate sets of orthogonal states and compute the PPT-distinguishability of the resulting two-copy set of states:
+### Approach: 
+One possible approach would be to randomly generate sets of orthogonal states and compute the PPT-distinguishability of the resulting two-copy set of states:
 
 ```py
 import pickle
@@ -55,25 +55,143 @@ for trial in range(num_trials):
             pickle.dump(states, f)
 ```
 
-**Status**: Unsolved
+### Status: ❓
+Unsolved. ([blog](https://vprusso.github.io/posts/two_copy_problem/))
 
 ## Separation between LOCC and separable values
 
-**Description**: Does there exist an ensemble, $\eta$, fully composed of orthogonal maximally entangled states for which the following strict inequality holds:
+### Description: 
+Does there exist an ensemble, $\eta$, fully composed of orthogonal maximally entangled states for which the following strict inequality holds:
 
 $$ \text{opt}_{\text{LOCC}}(\eta) < \text{opt}\text{SEP}(\eta)? $$
 
 The mathematical structure of LOCC is challenging to generalize, but it is possible to computationally analyze the separable case via a hierarchy of semidefinite programs.
 
-**Approach**: One can make use of the [`symmetric_extension_hierarchy`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) and the [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) functions for investigating this question numerically. 
+### Approach: 
+One can make use of the [`symmetric_extension_hierarchy`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) and the [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) functions for investigating this question numerically. 
 
-**Status**: Unsolved
+### Status:❓
+Unsolved.
 
 ## Entanglement cost of distinguishing four arbitrary two-qubit ensemble with resource state
 
+### Description: 
+Let $\mathbb{C}^2 = \mathcal{X}_1 = \mathcal{X}_2 = \mathcal{Y}_1 =
+\mathcal{Y}_2$ be complex Euclidean spaces and let $\mathcal{X} =
+\mathcal{X}_1 \otimes \mathcal{X}_2$ and $\mathcal{Y} = \mathcal{Y}_1
+\otimes \mathcal{Y}_2$. Define the following orthogonal two-qubit basis
 
+$$
+    \begin{equation}
+        \begin{aligned}
+            | \psi_0 \rangle = \alpha | 00 \rangle + \beta | 11 \rangle, \quad
+            | \psi_1 \rangle = \beta | 00 \rangle - \alpha | 11 \rangle, \\
+            | \psi_2 \rangle = \alpha | 01 \rangle + \beta | 10 \rangle, \quad
+            | \psi_3 \rangle = \beta | 01 \rangle - \alpha | 10 \rangle,
+        \end{aligned}
+    \end{equation}
+$$
+
+where $| \psi_i \rangle \in \mathcal{X}_1 \otimes \mathcal{Y}_1$ for all $i \in [0,1,2,3]$ and where
+
+$$
+\begin{equation}
+    \alpha = \sqrt{\frac{1+n}{2}}
+    \quad \text{and} \quad
+    \beta = \sqrt{\frac{1-n}{2}}.
+\end{equation}
+$$
+
+Define the resource state
+
+$$
+\begin{equation}
+    | \tau_{\epsilon} \rangle = \sqrt{\frac{1+\epsilon}{2}} | 00 \rangle +
+                                \sqrt{\frac{1-\epsilon}{2}} | 11 \rangle
+    \in \mathcal{X}_2 \otimes \mathcal{Y}_2
+\end{equation}
+$$
+
+for some choice of $\epsilon \in [0,1]$.
+
+Consider the ensemble
+
+$$
+\begin{equation}
+    \eta = \left\(
+    | \psi_0 \rangle \otimes | \tau_{\epsilon} \rangle,
+    | \psi_1 \rangle \otimes | \tau_{\epsilon} \rangle,
+    | \psi_2 \rangle \otimes | \tau_{\epsilon} \rangle,
+    | \psi_3 \rangle \otimes | \tau_{\epsilon} \rangle
+    \right\)
+    \subset \mathcal{X} \otimes \mathcal{Y}.
+\end{equation}
+$$
+
+*Question*: Assuming a uniform distribution $p_1 = p_2 = p_3 = p_4 =
+1/4$, with any state from $\eta$ being selected, what is the closed-form
+entanglement cost of distinguishing $\eta$ via PPT measurements for any
+choice of $\alpha$ and $\beta$?
+
+*Note*: When $`\alpha = \beta = \frac{1}{\sqrt{2}}$, the ensemble $\eta$ consists of the Bell states. In this case, it is known that the closed-form entanglement cost is
+
+$$
+\begin{equation}
+    \frac{1}{2} \left(1 + \sqrt{1-\epsilon^2}\right).
+\end{equation}
+$$
+
+*Follow-up Question*: Assuming a uniform distribution $p_1 = p_2 = p_3 = p_4 =
+1/4$, with any state from $\eta$ being selected, what is the closed-form
+entanglement cost of distinguishing :math:`\eta` via *separable* measurements for any
+choice of $\alpha$ and $\beta$?
+
+This question will most likely be *more* difficult than the PPT case, but it's still worth asking.
+
+### Approach:
+Consider the following snippet of code that considers this problem:
+
+```py
+import numpy as np
+from toqito.states import basis
+from toqito.state_opt import ppt_distinguishability
+
+# Define the |0> and |1> basis states:
+e_0, e_1 = basis(2, 0), basis(2, 1)
+
+# Define constants "n" and "epsilon":
+n, eps = 0.5, 0.0
+
+# Parameters alpha and beta are defined in terms of "n"
+alpha, beta = np.sqrt((1 + n) / 2), np.sqrt((1 - n) / 2)
+
+# Define the two-qubit ensemble states:
+psi_0 = alpha * np.kron(e_0, e_0) + beta * np.kron(e_1, e_1)
+psi_1 = beta * np.kron(e_0, e_0) - alpha * np.kron(e_1, e_1)
+psi_2 = alpha * np.kron(e_0, e_1) + beta * np.kron(e_1, e_0)
+psi_3 = beta * np.kron(e_0, e_1) - alpha * np.kron(e_1, e_0)
+
+# Define the resource state:
+tau = np.sqrt((1 + eps) / 2) * np.kron(e_0, e_0) + np.sqrt((1 - eps) / 2) * np.kron(e_1, e_1)
+
+# Create the ensemble to distinguish:
+states = [np.kron(psi_0, tau), np.kron(psi_1, tau), np.kron(psi_2, tau), np.kron(psi_3, tau)]
+
+# Determine the optimal value of distinguishing the ensemble via PPT
+# measurements:
+ppt_distinguishability(states, subsystems=[0, 2], dimensions=[2, 2, 2, 2])
+```
+
+Is it possible to determine a closed form of the optimal value of distinguishing via PPT measurements for any choice of `n` and `eps`? It may be illuminating to alter these values and see if any obvious closed-form expressions emerge.
+
+It is also possible to consider the set of separable measurements as well using either [`symmetric_extension_hierarchy.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) or [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) to get a sense on the follow-up question. However, keep in mind that the computational technique used to compute separable values is an upper bound--a hierarchy of SDPs that will eventually converge, but may take substantial computational resources and time to do so.
+
+### Status:❓
+Unsolved.
 
 ## Equivalence of POVMs and projective measurements for perfect state exclusion
+
+### Description:
 
 Given a set of $n$ quantum states, $\{\rho_1, \ldots, \rho_n\}$, we say that they are antidistinguishable if there
 exists a corresponding collection of measurements $\{M_1, \ldots, M_n\}$ such that $\langle \rho_i | M_j \rangle = 0$ for
@@ -151,7 +269,9 @@ known that POVMs and projective measurements are equal as well:
 
 For $d > 3$, it is not known. 
 
-**Approach**: 
+### Approach: 
+
 Generates a random collection of $n$ states, each of dimension $d$. It then runs the randomly generated set of states (using [`random_states`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_states.py)) through both the SDP and QCQP. If there is any non-negligable difference in the values, we found a counterexample. Otherwise, we keep running the code for a long time. 
 
-**Status**: Unsolved
+**Status**: ❓ 
+Unsolved.

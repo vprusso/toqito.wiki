@@ -68,3 +68,90 @@ The mathematical structure of LOCC is challenging to generalize, but it is possi
 **Approach**: One can make use of the [`symmetric_extension_hierarchy`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) and the [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) functions for investigating this question numerically. 
 
 **Status**: Unsolved
+
+## Entanglement cost of distinguishing four arbitrary two-qubit ensemble with resource state
+
+
+
+## Equivalence of POVMs and projective measurements for perfect state exclusion
+
+Given a set of $n$ quantum states, $\{\rho_1, \ldots, \rho_n\}$, we say that they are antidistinguishable if there
+exists a corresponding collection of measurements $\{M_1, \ldots, M_n\}$ such that $\langle \rho_i | M_j \rangle = 0$ for
+all $i \neq j$.
+
+There exists a semidefinite program (SDP) whose optimal value determines whether a set of quantum states is
+antidistinguishable or not. This SDP is numerically implemented, for instance, in the toqito module in the
+[`is_antidistinguishable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_antidistinguishable.py)
+file. The variables that this SDP optimizes over are constrained to be POVMs. By definition, a POVM is a set of
+measurement operators $\{M_1, \ldots, M_n\}$ that are each positive semidefinite (PSD) and that satisfy the condition
+that $\sum_{i=1}^n M_i = \mathbb{I}$. 
+
+Alternatively, we can consider the antidistinguishability problem, but for which we consider optimizing over the set of
+projective operators. There isn't a way to frame this as an SDP, but you can use another type of optimization problem
+called a quadratically constrained quadratic program (QCQP) that can be used to optimize over. Again, the optimal value
+of this QCQP gives you a value between 0 and 1 (just like the SDP). In the event where the optimal value is zero, this
+corresponds to information that tells us the states are antidistinguishable.
+
+The QCQP can be defined as:
+
+```py
+import numpy as np
+from scipy.optimize import minimize
+from toqito.matrix_ops import to_density_matrix
+
+
+def qcqp_state_exclusion(vectors: list[np.ndarray]):
+    n, d = len(vectors), len(vectors[0])
+
+    # Convert vectors to density matrices
+    S_density = [to_density_matrix(v) for v in vectors]
+
+    # Objective function
+    def objective(x):
+        V = x[:n*d].reshape(d, n) + 1j * x[n*d:].reshape(d, n)
+        return np.real(sum(np.trace(S_density[i] @ V[:, i:i+1] @ V[:, i:i+1].conj().T) for i in range(n)))
+
+    # Orthogonality constraints
+    def orthogonality(x):
+        V = x[:n*d].reshape(d, n) + 1j * x[n*d:].reshape(d, n)
+        return [np.real(np.vdot(V[:, i], V[:, j])) for i in range(n) for j in range(i+1, n)] + \
+               [np.imag(np.vdot(V[:, i], V[:, j])) for i in range(n) for j in range(i+1, n)]
+
+    # Normalization constraints
+    def normalization(x):
+        V = x[:n*d].reshape(d, n) + 1j * x[n*d:].reshape(d, n)
+        return [np.real(np.vdot(V[:, i], V[:, i])) - 1 for i in range(n)]
+
+    # Initial guess
+    x0 = np.random.rand(2 * n * d)
+
+    # Constraints
+    constraints = [
+        {"type": "eq", "fun": orthogonality},
+        {"type": "eq", "fun": normalization}
+    ]
+
+    # Optimize
+    result = minimize(objective, x0, method="SLSQP", constraints=constraints)
+
+    # Extract solution
+    V_opt = result.x[:n*d].reshape(d, n) + 1j * result.x[n*d:].reshape(d, n)
+    opt_value = result.fun
+
+    return opt_value, V_opt
+```
+
+Are POVMs equally powerful as projective measurements? That is, if you feed in a set of quantum states to either the SDP
+or QCQP above, will you obtain the same value?
+
+We shall restrict our attention to sets of $n$ states where each state is of dimension $d$. When $d=2$, POVMs and
+projective measurements are known to be equivalent (this is not trivial, but it's not hard to prove). When $d=3$, it is
+known that POVMs and projective measurements are equal as well:
+[arXiv:1702.06449v4](https://quantum-journal.org/papers/q-2019-01-25-117/).
+
+For $d > 3$, it is not known. 
+
+**Approach**: 
+Generates a random collection of $n$ states, each of dimension $d$. It then runs the randomly generated set of states (using [`random_states`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_states.py)) through both the SDP and QCQP. If there is any non-negligable difference in the values, we found a counterexample. Otherwise, we keep running the code for a long time. 
+
+**Status**: Unsolved

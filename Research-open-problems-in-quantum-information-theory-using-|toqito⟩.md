@@ -17,7 +17,7 @@ $$ |\langle \psi_i | \psi_j \rangle| \leq \frac{n-2}{n-1} $$
 for all $i \neq j$.
 
 ### Status: ✅ 
-Solved ([arXiv:2206.08313](https://arxiv.org/abs/2206.08313), [blog](https://vprusso.github.io/posts/antidist_conjecture/), [code](https://github.com/vprusso/antidist)).
+Solved. The conjecture is **false**. ([arXiv:2206.08313](https://arxiv.org/abs/2206.08313), [blog](https://vprusso.github.io/posts/antidist_conjecture/), [code](https://github.com/vprusso/antidist)).
 
 ## The two-copy problem
 

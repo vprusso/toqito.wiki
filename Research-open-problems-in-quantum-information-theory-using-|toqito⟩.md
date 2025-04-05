@@ -145,7 +145,7 @@ $$
 
 *Follow-up Question*: Assuming a uniform distribution $p_1 = p_2 = p_3 = p_4 =
 1/4$, with any state from $\eta$ being selected, what is the closed-form
-entanglement cost of distinguishing :math:`\eta` via *separable* measurements for any
+entanglement cost of distinguishing $\eta$ via *separable* measurements for any
 choice of $\alpha$ and $\beta$?
 
 This question will most likely be *more* difficult than the PPT case, but it's still worth asking.
@@ -189,6 +189,119 @@ Is it possible to determine a closed form of the optimal value of distinguishing
 It is also possible to consider the set of separable measurements as well using either [`symmetric_extension_hierarchy.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) or [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) to get a sense on the follow-up question. However, keep in mind that the computational technique used to compute separable values is an upper bound--a hierarchy of SDPs that will eventually converge, but may take substantial computational resources and time to do so.
 
 ### Status:❓
+Unsolved.
+
+## Entanglement cost of distinguishing three arbitrary two-qubit ensemble with resource state
+
+*Note*: This is similar to the problem above, but consists of three states instead of four.
+
+**Description**: 
+
+Let $\mathbb{C}^2 = \mathcal{X}_1 = \mathcal{X}_2 = \mathcal{Y}_1 =
+\mathcal{Y}_2$ be complex Euclidean spaces and let $\mathcal{X} =
+\mathcal{X}_1 \otimes \mathcal{X}_2$ and $\mathcal{Y} = \mathcal{Y}_1
+\otimes \mathcal{Y}_2$. Define the following orthogonal two-qubit basis
+
+$$
+    \begin{equation}
+        \begin{aligned}
+            | \psi_0 \rangle = \alpha | 00 \rangle + \beta | 11 \rangle, \quad
+            | \psi_1 \rangle = \beta | 00 \rangle - \alpha | 11 \rangle, \quad
+            | \psi_2 \rangle = \alpha | 01 \rangle + \beta | 10 \rangle, \quad
+        \end{aligned}
+    \end{equation}
+$$
+
+where $| \psi_i \rangle \in \mathcal{X}_1 \otimes \mathcal{Y}_1$ for all
+$i \in [0,1,2]$ and where
+
+$$
+\begin{equation}
+    \alpha = \sqrt{\frac{1+n}{2}}
+    \quad \text{and} \quad
+    \beta = \sqrt{\frac{1-n}{2}}.
+\end{equation}
+$$
+
+Define the resource state
+
+$$
+\begin{equation}
+    | \tau_{\epsilon} \rangle = \sqrt{\frac{1+\epsilon}{2}} | 00 \rangle +
+                                \sqrt{\frac{1-\epsilon}{2}} | 11 \rangle
+    \in \mathcal{X}_2 \otimes \mathcal{Y}_2
+\end{equation}
+$$
+
+for some choice of $\epsilon \in [0,1]$.
+
+Consider the ensemble
+
+$$
+\begin{equation}
+    \eta = \left\(
+    | \psi_0 \rangle \otimes | \tau_{\epsilon} \rangle, \quad
+    | \psi_1 \rangle \otimes | \tau_{\epsilon} \rangle, \quad
+    | \psi_2 \rangle \otimes | \tau_{\epsilon} \rangle,
+    \right\)
+    \subset \mathcal{X} \otimes \mathcal{Y}.
+\end{equation}
+$$
+
+**Question**: Assuming a uniform distribution $p_1 = p_2 = p_3 =
+1/3$, with any state from $\eta$ being selected, what is the closed-form
+entanglement cost of distinguishing $\eta$ via separable measurements for any
+choice of $\alpha$ and $\beta$?
+
+*Note*: When $\alpha = \beta = \frac{1}{\sqrt{2}}$, the ensemble $\eta$ consists of three out of the four the Bell states. 
+In this case, it is known that the closed-form entanglement cost for separable measurements is
+
+$$
+\begin{equation}
+    \frac{1}{3} \left(2 + \sqrt{1-\epsilon^2}\right).
+\end{equation}
+$$
+
+
+A simpler version of this question is to determine
+$\text{opt}_{\text{PPT}}(\eta)$ for $n=0$ for any $\epsilon$.
+
+Since $optSEP(\eta) < optPPT(\eta)$, we
+have a lower bound on $optPPT(\eta)$ when $n=0$. It
+also holds that $optPOS(\eta) = 1$ for all $n$ and
+$\epsilon$, so we have an obvious upper bound.
+
+**Approach**:
+
+Consider the following snippet of code that considers this problem:
+
+```py
+import numpy as np
+from toqito.states import basis
+
+# Define the |0> and |1> basis states:
+e_0, e_1 = basis(2, 0), basis(2, 1)
+
+# Define constants "n" and "epsilon":
+n, eps = 0.0, 0.75
+
+# Parameters alpha and beta are defined in terms of "n"
+alpha, beta = np.sqrt((1 + n) / 2), np.sqrt((1 - n) / 2)
+
+# Define the two-qubit ensemble states:
+psi_0 = alpha * np.kron(e_0, e_0) + beta * np.kron(e_1, e_1)
+psi_1 = beta * np.kron(e_0, e_0) - alpha * np.kron(e_1, e_1)
+psi_2 = alpha * np.kron(e_0, e_1) + beta * np.kron(e_1, e_0)
+
+# Define the resource state:
+tau_state = np.sqrt((1 + eps) / 2) * np.kron(e_0, e_0) + np.sqrt((1 - eps) / 2) * np.kron(e_1, e_1)
+
+# Determine the optimal value of distinguishing the ensemble via PPT
+# measurements:
+ppt_distinguishability(states, subsystems=[0, 2], dimensions=[2, 2, 2, 2])
+```
+
+### Status: ❓ 
 Unsolved.
 
 ## Equivalence of POVMs and projective measurements for perfect state exclusion

@@ -35,7 +35,7 @@ $$ \eta^{\otimes 2} = \left(\left(\frac{1}{n}, \rho_1 \otimes \rho_1\right), \ld
 
 More information: ([blog](https://vprusso.github.io/posts/two_copy_problem/))
 
-One possible approach would be to randomly generate sets of orthogonal states and compute the PPT-distinguishability of the resulting two-copy set of states:
+**Approach**: One possible approach would be to randomly generate sets of orthogonal states and compute the PPT-distinguishability of the resulting two-copy set of states:
 
 ```py
 import pickle
@@ -54,5 +54,17 @@ for trial in range(num_trials):
         with open("states.pkl", "wb") as f:
             pickle.dump(states, f)
 ```
+
+**Status**: Unsolved
+
+## Separation between LOCC and separable values
+
+**Description**: Does there exist an ensemble, $\eta$, fully composed of orthogonal maximally entangled states for which the following strict inequality holds:
+
+$$ \text{opt}_{\text{LOCC}}(\eta) < \text{opt}\text{SEP}(\eta)? $$
+
+The mathematical structure of LOCC is challenging to generalize, but it is possible to computationally analyze the separable case via a hierarchy of semidefinite programs.
+
+**Approach**: One can make use of the [`symmetric_extension_hierarchy`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) and the [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) functions for investigating this question numerically. 
 
 **Status**: Unsolved

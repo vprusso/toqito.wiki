@@ -27,11 +27,11 @@ Solved. The conjecture is **false**. ([arXiv:2206.08313](https://arxiv.org/abs/2
 Let $n$ be an integer, let $\mathcal{X}$ be a complex Euclidean space, let $\rho_i \in \text{D}(\mathcal{X})$ be a
 pure quantum state represented as a density operator, and let
 
-$$ \eta = \left(\left(\frac{1}{n}, \rho_1\right), \ldots, \left(\frac{1}{n}, \rho_n\right)\right) \subset \mathcal{X} $$
+$$ \eta = \left(\left(1/n, \rho_1\right), \ldots, \left(1/n, \rho_n\right)\right) \subset \mathcal{X} $$
 
 be an ensemble of pure and mutually orthogonal quantum states. Define $\eta^{\otimes 2}$ as the two-copy ensemble where
 
-$$ \eta^{\otimes 2} = \left(\left(\frac{1}{n}, \rho_1 \otimes \rho_1\right), \ldots, \left(\frac{1}{n}, \rho_n \otimes \rho_n\right)\right) 
+$$ \eta^{\otimes 2} = \left(\left(1/n, \rho_1 \otimes \rho_1\right), \ldots, \left(1/n, \rho_n \otimes \rho_n\right)\right) 
 \subset \mathcal{X} \otimes \mathcal{X}. $$
 
 *Question*: Does there exist an ensemble $\eta^{\otimes 2}$ such that the optimal LOCC, PPT, or SEP values is strictly less than $1$? 

@@ -6,7 +6,7 @@ If you are interested in pursuing these questions, I would love to know the solu
 
 ## The antidistinguishability conjecture
 
-### Description:
+**Description:**
 The antidistinguishability conjecture is a question about a certain property of a collection of quantum states.
 
 *Conjecture* [[Havlíček-Barret (2020)](https://arxiv.org/abs/1911.01927)]:
@@ -23,7 +23,7 @@ Solved. The conjecture is **false**. ([arXiv:2206.08313](https://arxiv.org/abs/2
 
 ## The two-copy problem
 
-### Description:
+**Description:**
 Let $n$ be an integer, let $\mathcal{X}$ be a complex Euclidean space, let $\rho_i \in \text{D}(\mathcal{X})$ be a
 pure quantum state represented as a density operator, and let
 
@@ -36,7 +36,7 @@ $$ \eta^{\otimes 2} = \left(\left(\frac{1}{n}, \rho_1 \otimes \rho_1\right), \ld
 
 *Question*: Does there exist an ensemble $\eta^{\otimes 2}$ such that the optimal LOCC, PPT, or SEP values is strictly less than $1$? 
 
-### Approach: 
+**Approach:** 
 One possible approach would be to randomly generate sets of orthogonal states and compute the PPT-distinguishability of the resulting two-copy set of states:
 
 ```py
@@ -62,14 +62,14 @@ Unsolved. ([blog](https://vprusso.github.io/posts/two_copy_problem/))
 
 ## Separation between LOCC and separable values
 
-### Description: 
+**Description:** 
 Does there exist an ensemble, $\eta$, fully composed of orthogonal maximally entangled states for which the following strict inequality holds:
 
 $$ \text{opt}_{\text{LOCC}}(\eta) < \text{opt}\text{SEP}(\eta)? $$
 
 The mathematical structure of LOCC is challenging to generalize, but it is possible to computationally analyze the separable case via a hierarchy of semidefinite programs.
 
-### Approach: 
+**Approach:**
 One can make use of the [`symmetric_extension_hierarchy`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py) and the [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) functions for investigating this question numerically. 
 
 ### Status:❓
@@ -77,7 +77,7 @@ Unsolved.
 
 ## Entanglement cost of distinguishing four arbitrary two-qubit ensemble with resource state
 
-### Description: 
+**Description:**
 Let $\mathbb{C}^2 = \mathcal{X}_1 = \mathcal{X}_2 = \mathcal{Y}_1 =
 \mathcal{Y}_2$ be complex Euclidean spaces and let $\mathcal{X} =
 \mathcal{X}_1 \otimes \mathcal{X}_2$ and $\mathcal{Y} = \mathcal{Y}_1
@@ -150,7 +150,7 @@ choice of $\alpha$ and $\beta$?
 
 This question will most likely be *more* difficult than the PPT case, but it's still worth asking.
 
-### Approach:
+**Approach**:
 Consider the following snippet of code that considers this problem:
 
 ```py
@@ -193,7 +193,7 @@ Unsolved.
 
 ## Equivalence of POVMs and projective measurements for perfect state exclusion
 
-### Description:
+**Description**:
 
 Given a set of $n$ quantum states, $\{\rho_1, \ldots, \rho_n\}$, we say that they are antidistinguishable if there
 exists a corresponding collection of measurements $\{M_1, \ldots, M_n\}$ such that $\langle \rho_i | M_j \rangle = 0$ for
@@ -271,9 +271,9 @@ known that POVMs and projective measurements are equal as well:
 
 For $d > 3$, it is not known. 
 
-### Approach: 
+**Approach:** 
 
 Generates a random collection of $n$ states, each of dimension $d$. It then runs the randomly generated set of states (using [`random_states`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_states.py)) through both the SDP and QCQP. If there is any non-negligable difference in the values, we found a counterexample. Otherwise, we keep running the code for a long time. 
 
-**Status**: ❓ 
+### Status: ❓ 
 Unsolved.

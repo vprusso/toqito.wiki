@@ -1,6 +1,8 @@
 # Overview
 
-This page contains a collection of potential candidate open problems in quantum information theory that either have been solved or can be studied with the |toqito⟩ software package.
+This page contains a collection of potential candidate open problems in quantum information theory that either have been solved or can be studied (and hopefully eventually solved) with the aid of the |toqito⟩ software package.
+
+If you are interested in pursuing these questions, I would love to know the solution or be involved in finding the solution, so feel free to contact me (@vprusso) directly for further discussions.
 
 ## The antidistinguishability conjecture
 

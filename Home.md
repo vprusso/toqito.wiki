@@ -49,7 +49,7 @@ Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqi
   * ~~ChoiMap.m~~ ([`channels/choi.py`](https://github.com/vprusso/toqito/blob/master/toqito/channels/choi.py))
   * ~~[ChoiMatrix.m](https://github.com/nathanieljohnston/QETLAB/blob/master/ChoiMatrix.m)~~
   * ~~[CliqueNumber.m](https://github.com/nathanieljohnston/QETLAB/blob/master/CliqueNumber.m)~~ (not scoped, `networkx` already provides this functionality).
-  * [Commutant.m](https://github.com/nathanieljohnston/QETLAB/blob/master/Commutant.m)
+  * [Commutant.m](https://github.com/nathanieljohnston/QETLAB/blob/master/Commutant.m) (in progress: https://github.com/vprusso/toqito/pull/1065)
   * ~~[ComplementaryMap.m](https://github.com/nathanieljohnston/QETLAB/blob/master/ComplementaryMap.m)~~ ([`channel_ops/complimentary_channel.py`](https://github.com/vprusso/toqito/blob/master/toqito/channel_ops/complimentary_channel.py))
   * ~~Concurrence.m~~ ([`state_props/concurrence.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/concurrence.py))
   * [CopositivePolynomial.m](https://github.com/nathanieljohnston/QETLAB/blob/master/CopositivePolynomial.m)

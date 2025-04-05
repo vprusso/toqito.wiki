@@ -1,4 +1,4 @@
-- Port [`QETLAB`](https://qetlab.com/) functions from MATLAB to functions within `toqito`:
+## Port [`QETLAB`](https://qetlab.com/) functions from MATLAB to functions within `toqito`:
   * [AbsPPTConstraints.m](https://github.com/nathanieljohnston/QETLAB/blob/master/AbsPPTConstraints.m)
   * ~~AntisymmetricProjection.m~~ ([`perms/antisymmetric_projection.py`](https://github.com/vprusso/toqito/blob/master/toqito/perms/antisymmetric_projection.py))
   * ~~ApplyMap.m~~ ([`channel_ops/apply_channel.py`](https://github.com/vprusso/toqito/blob/master/toqito/channel_ops/apply_channel.py))
@@ -117,7 +117,7 @@
   * ~~kpNorm.m~~ ([`matrix_props/kp_norm.py`](https://github.com/vprusso/toqito/blob/master/toqito/matrix_props/kp_norm.py))
   * [kpNormDual.m](https://github.com/nathanieljohnston/QETLAB/blob/master/kpNormDual.m)
 
-- Port [`cvxquad`](https://github.com/hfawzi/cvxquad) from MATLAB to functions within `channels/*` Currently WIP.
+## Port [`cvxquad`](https://github.com/hfawzi/cvxquad) from MATLAB to functions within `channels/*` Currently WIP.
 
 **Note**: Many of these MATLAB functions have been ported over in the [QICS](https://github.com/kerry-he/qics) package. We may want to use this package as a dependency **instead** of redefining the (older) `cvxquad` functions below:
 

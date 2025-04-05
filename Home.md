@@ -12,6 +12,8 @@ Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqi
 
 ## Goals
 
+**Note**: Many of these MATLAB functions have been ported over in the [QICS](https://github.com/kerry-he/qics) package. We may want to use this package as a dependency **instead** of redefining the (older) `cvxquad` functions below:
+
 - Port [`cvxquad`](https://github.com/hfawzi/cvxquad) from MATLAB to functions within `channels/*` Currently WIP.
     * [lieb_ando.m](https://github.com/hfawzi/cvxquad/blob/master/lieb_ando.m)
     * [matrix_geo_mean_epi_cone.m](https://github.com/hfawzi/cvxquad/blob/master/matrix_geo_mean_epi_cone.m)

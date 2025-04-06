@@ -135,7 +135,7 @@ $$
 entanglement cost of distinguishing $\eta$ via PPT measurements for any
 choice of $\alpha$ and $\beta$?
 
-*Note*: When $`\alpha = \beta = \frac{1}{\sqrt{2}}$, the ensemble $\eta$ consists of the Bell states. In this case, it is known that the closed-form entanglement cost is
+*Note*: When $\alpha = \beta = \frac{1}{\sqrt{2}}$, the ensemble $\eta$ consists of the Bell states. In this case, it is known that the closed-form entanglement cost is
 
 $$
 \begin{equation}
@@ -266,9 +266,9 @@ $$
 A simpler version of this question is to determine
 $\text{opt}_{\text{PPT}}(\eta)$ for $n=0$ for any $\epsilon$.
 
-Since $optSEP(\eta) < optPPT(\eta)$, we
-have a lower bound on $optPPT(\eta)$ when $n=0$. It
-also holds that $optPOS(\eta) = 1$ for all $n$ and
+Since $opt_{\text{SEP}}(\eta) < opt_{\text{PPT}}(\eta)$, we
+have a lower bound on $opt_{PPT}(\eta)$ when $n=0$. It
+also holds that $opt_{POS}(\eta) = 1$ for all $n$ and
 $\epsilon$, so we have an obvious upper bound.
 
 **Approach**:

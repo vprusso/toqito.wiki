@@ -131,7 +131,7 @@ Another good example of an auxiliary project that does benchmarking in a Python 
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
 [quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
-**Length**: 175 hours
+**Length**: 350 hours
 
 **Difficulty**: Medium
 

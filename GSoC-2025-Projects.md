@@ -140,18 +140,27 @@ Another good example of an auxiliary project that does benchmarking in a Python 
 ### Project Title: Tools for Quantum State Distinguishability and Exclusion
 **Project Description**: toqito currently has modules to investigate the subdomains of quantum state distinguishability
 (`ppt_distinguishability.py`, `state_distinguishability.py`, `is_distinguishable.py`) and quantum state exclusion
-(`is_antidistinguishable.py`, `state_exclusion.py`). The goal of this project will be to create a general module that can take as input an ensemble of quantum states (a set of complex-valued vectors and associated probability vector)
+(`is_antidistinguishable.py`, `state_exclusion.py`). The goal of this project will be to create a general module that can take as input an ensemble of quantum states (a set of complex-valued vectors and an associated probability vector)
 and to be able to perform various "figure-of-merit" distinguishability and exclusion analyses on the given ensemble.
 
 Many of the tools used to perform these analyses can be performed by semidefinite programs (SDPs). There are many
-solvers in Python (`cvxpy`, `picos`, etc.) that specialize in the mathematical software to implement these optimizations
+solvers in Python (`cvxpy`, `picos`, etc.) that specialize in mathematical software to implement these optimizations
 problems numerically.
 
+Part of this project will include enhancing the ability for users to consider the problem of quantum state distinguishability when the sets of measurements are separable. Currently, there is an [`is_separable`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/is_separable.py) module that is missing some separability checks (as are, for instance, in the reference [QETLAB implementation](https://github.com/nathanieljohnston/QETLAB/blob/master/IsSeparable.m)) as well as test [coverage that is missing](https://app.codecov.io/gh/vprusso/toqito/blob/master/toqito%2Fstate_props%2Fis_separable.py). In order to be able to perform QSD for separable measurements, this separability checking functionality will need to be enhanced. 
+
+Additionally, the `is_separable.py` function consists of several separability checks that are computationally easier for certain known cases. The "last resort" function is to compute the symmetric extension hierarchy (contained in [`symmetric_extension_hierarchy.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_opt/symmetric_extension_hierarchy.py)). This function computes a progressively higher and higher levels of an SDP to see if a symmetric extension exists. If it does, the function returns, and otherwise, it progresses to the next highest level. As the levels increase, the size of the matrices in the optimization become larger and more difficult to perform optimizations over. 
+
+This function can likely be improved, both from a clarity standpoint but also efficiency standpoint. For clarity, for instance, some of the way in which the systems are determined is hardcode [here](https://github.com/vprusso/toqito/blob/c7e9240a44c960d2236638c29869bd6db89bd1de/toqito/state_opt/symmetric_extension_hierarchy.py#L176). However, we should likely enable this to be dynamic (which would allow non-bipartite scenarios to consider). On the efficiency standpoint, there are likely symmetries, optimizations, and potentially other things that can be done to reduce the memory usage and computation time. Overall, we would want to isolate the bottlenecks here to determine where to spend the cycles on improvement.
+
+Another feature that would be useful to scope would be scenarios that do not just consist of bipartite quantum state discrimination scenarios. Putting some thought and effort into how to numerically investigate these types of scenarios would be interesting to pursue. 
+
+Additionally, there are ways in which one can determine whether a set of states are antidistinguishable just by computing certain properties of their inner products among other criteria that are not obtained via SDPs (for instance, refer to Theorem 4.1, Corollary 4.2, Theorem 5.1, Corollary 5.3, and Corollary 5.4 of [arXiv:2311.17047](https://arxiv.org/abs/2311.17047)). We could include these are preliminary checks in the antidistinguishability checks as precursor computations if the input size is large. Additionally, certain generalizations and applications of antidistinguishability could be considered using some of the existing functionality of toqito. For instance, certain applications, including those in quantum cryptography, etc. could be considered. Some of these would likely find places as specific features within the toqito project. 
+
 **Expected Outcomes**: A complete module that can process an ensemble of quantum states and successfully perform
-the corresponding optimization problems that cover figures-of-merit including "minimum-error", "unambiguous", etc.
-paradigms of quantum state distinguishability and exclusion. In the ideal case, these tools could be directly applied to
-writing up a paper that focuses on a specific problem in this research domain (contingent on time, expertise, and
-interest by the student).
+the corresponding optimization problems that cover figures-of-merit, including "minimum-error", "unambiguous", etc.
+paradigms of quantum state distinguishability and exclusion. In addition, the above improvements and optimizations would be applied to the relevant functions used for quantum state distinguishability and quantum state exclusion. In the ideal case, these tools could be directly applied to writing up a paper that focuses on a specific problem in this research domain (contingent on time, expertise, and
+interest of the student).
 
 **Skills Required / Preferred**: Familiarity with linear algebra and convex optimization. While some background in
 quantum information or quantum computing is useful, this can mostly be abstracted to be concerned with tools like SDPs

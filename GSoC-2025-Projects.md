@@ -63,6 +63,8 @@ The "toqito.com" domain (which has been secured and registered) would be used fo
 - An RSS feed for releases (similar to the qutip [download page](https://qutip.org/download.html)).
 - An RSS feed for news and updates (similar to the qutip [news page](https://qutip.org/news.html)).
 
+Ideally, we would use something Markdown-driven. One such example could be something that uses the [Hugo](https://gohugo.io/) framework.
+
 **Expected Outcomes**: The primary outcome is to create a landing page (similar to the one for qutip) hosted on toqito.com. The website should ideally use minimal dependencies to alleviate the maintenance technical debt of updates, etc. 
 
 **Skills Required / Preferred**: some Python required, knowledge of Git and GitHub. Knowledge of web hosting and how to use frameworks (like the one use for the qutip website). 
@@ -70,7 +72,7 @@ The "toqito.com" domain (which has been secured and registered) would be used fo
 **Mentors**: Vincent Russo [vincentrusso1@gmail.com](mailto:vincentrusso1@gmail.com), Purva Thakre
 [quantum.purvat@gmail.com](mailto:quantum.purvat@gmail.com)
 
-**Length**: 175 hours
+**Length**: 90 hours
 
 **Difficulty**: Easy
 

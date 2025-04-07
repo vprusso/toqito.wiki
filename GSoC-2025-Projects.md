@@ -135,7 +135,7 @@ Another good example of an auxiliary project that does benchmarking in a Python 
 
 **Length**: 350 hours
 
-**Difficulty**: Medium
+**Difficulty**: Hard
 
 ---
 

@@ -422,7 +422,6 @@ def moe_random_povm_game(num_outputs: int = 2, dim: int = 3):
     Args:
         num_outputs: Number of outputs per input (must be ≥ 2).
         dim: Hilbert space dimension for each measurement.
-        seed: Random seed for reproducibility.
 
     Returns:
         A tuple (prob_mat, pred_mat) defining the game.
@@ -431,10 +430,7 @@ def moe_random_povm_game(num_outputs: int = 2, dim: int = 3):
     if num_outputs < 2:
         raise ValueError("Number of outputs must be at least 2.")
 
-    # Uniform input distribution
     prob_mat = (1 / num_inputs) * np.identity(num_inputs)
-
-    # Get POVMs of shape (dim, dim, num_inputs, num_outputs)
     povms = random_povm(dim, num_inputs, num_outputs)
 
     # Initialize prediction tensor

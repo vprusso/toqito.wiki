@@ -390,3 +390,78 @@ Generates a random collection of $n$ states, each of dimension $d$. It then runs
 
 ### Status: ❓ 
 Unsolved.
+
+
+## Other examples of monogamy-of-entanglement games with quantum advantage
+
+**Description**:
+
+The complete landscape of how the quantum and classical values compare for different instances of monogamy-of-entanglement games is something to be explored. We only know of a small number of isolated examples. For instance, refer to [this example](https://toqito.readthedocs.io/en/latest/tutorials.extended_nonlocal_games.html#example-an-extended-nonlocal-game-with-quantum-advantage) in the documentation for one such game consisting |Σ| = 4 questions and |Γ| = 3 answers.
+
+This is the smallest example of a monogamy-of-entanglement game found having this property. Is there an example having fewer questions or fewer answers? This example would have to have at least three questions, since we know that for |Σ| = 2, the unentangled and standard quantum values agree for any number of outputs. Numerical results indicate that the monogamy-of-entanglement game consisting of |Σ| = 3, where the referee’s measurements are defined in terms of mutually unbiased bases, gives no such separation. Is it possible that another
+monogamy-of-entanglement game with |Σ| = 3 questions exists where such a separation between unentangled and standard quantum values exists?
+
+**Approach**:
+
+One brute-force method to check if there exists a monogamy-of-entanglement game for |Σ| = 3 where a standard quantum strategy will outperform an unentangled strategy is to run a computer search over randomly generated instances of such monogamy-of-entanglement games. 
+
+For instance, one could randomly generate monogamy-of-entanglement games where |Σ| = 3 and |Γ| ≥ 2, and see if any example of such games yield a quantum advantage. 
+
+
+```py
+"""Monogamy-of-entanglement game with random POVMs (3 questions, ≥2 answers)."""
+
+import numpy as np
+from toqito.rand import random_povm
+from toqito.nonlocal_games.extended_nonlocal_game import ExtendedNonlocalGame
+
+
+def moe_random_povm_game(num_outputs: int = 2, dim: int = 3):
+    """Generate a MoE game using random POVMs.
+
+    Args:
+        num_outputs: Number of outputs per input (must be ≥ 2).
+        dim: Hilbert space dimension for each measurement.
+        seed: Random seed for reproducibility.
+
+    Returns:
+        A tuple (prob_mat, pred_mat) defining the game.
+    """
+    num_inputs = 3
+    if num_outputs < 2:
+        raise ValueError("Number of outputs must be at least 2.")
+
+    # Uniform input distribution
+    prob_mat = (1 / num_inputs) * np.identity(num_inputs)
+
+    # Get POVMs of shape (dim, dim, num_inputs, num_outputs)
+    povms = random_povm(dim, num_inputs, num_outputs)
+
+    # Initialize prediction tensor
+    pred_mat = np.zeros((dim, dim, num_outputs, num_outputs, num_inputs, num_inputs), dtype=complex)
+
+    # Populate pred_mat with diagonal (a == b, x == y) values
+    for x in range(num_inputs):
+        for a in range(num_outputs):
+            pred_mat[:, :, a, a, x, x] = povms[:, :, x, a]
+
+    return prob_mat, pred_mat
+
+
+if __name__ == "__main__":
+    prob_mat, pred_mat = moe_random_povm_game(num_outputs=3, dim=3)
+    enlg = ExtendedNonlocalGame(prob_mat, pred_mat, reps=1)
+
+    unent = enlg.unentangled_value()
+    ent_ub = enlg.commuting_measurement_value_upper_bound()
+    ns = enlg.nonsignaling_value()
+
+    print("Unentangled value:", unent)
+    print("Entangled value (upper bound):", ent_ub)
+    print("Non-signaling value:", ns)
+```
+
+This approach does not seem particularly promising, however, as if such a game were to exist with this property, it most likely has a specific structure that would be difficult to capture by random generation.
+
+### Status: ❓ 
+Unsolved.

@@ -69,7 +69,7 @@
   * ~~NonlocalGameLB.m~~ ([`nonlocal_games/nonlocal_game.py`](https://github.com/vprusso/toqito/blob/master/toqito/nonlocal_games/nonlocal_game.py))
   * ~~OperatorSchmidtDecomposition.m~~ ([`state_ops/schmidt_decomposition.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_ops/schmidt_decomposition.py))
   * ~~OperatorSchmidtRank.m~~ ([`state_props/schmidt_rank.py`](https://github.com/vprusso/toqito/blob/master/toqito/state_props/schmidt_rank.py))
-  * [OperatorSinkhorn.m](https://github.com/nathanieljohnston/QETLAB/blob/master/OperatorSinkhorn.m)
+  * [OperatorSinkhorn.m](https://github.com/nathanieljohnston/QETLAB/blob/master/OperatorSinkhorn.m) (In progress https://github.com/vprusso/toqito/pull/1109)
   * ~~ParallelRepetition.m~~ ([`nonlocal_games/nonlocal_game.py`](https://github.com/vprusso/toqito/blob/master/toqito/nonlocal_games/nonlocal_game.py))
   * ~~PartialMap.m~~ (`channels/partial_channel.py`)
   * ~~PartialTrace.m~~ (`channels/partial_trace.py`)

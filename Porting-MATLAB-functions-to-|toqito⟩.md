@@ -116,24 +116,3 @@
   * ~~XORGameValue.m~~ ([`nonlocal_games/xor_game.py`](https://github.com/vprusso/toqito/blob/master/toqito/nonlocal_games/xor_game.py))
   * ~~kpNorm.m~~ ([`matrix_props/kp_norm.py`](https://github.com/vprusso/toqito/blob/master/toqito/matrix_props/kp_norm.py))
   * [kpNormDual.m](https://github.com/nathanieljohnston/QETLAB/blob/master/kpNormDual.m)
-
-## Port [`cvxquad`](https://github.com/hfawzi/cvxquad) from MATLAB to functions within `channels/*` Currently WIP.
-
-**Note**: Many of these MATLAB functions have been ported over in the [QICS](https://github.com/kerry-he/qics) package. We may want to use this package as a dependency **instead** of redefining the (older) `cvxquad` functions below:
-
-  * [lieb_ando.m](https://github.com/hfawzi/cvxquad/blob/master/lieb_ando.m)
-  * [matrix_geo_mean_epi_cone.m](https://github.com/hfawzi/cvxquad/blob/master/matrix_geo_mean_epi_cone.m)
-  * [matrix_geo_mean_hypo_cone.m](https://github.com/hfawzi/cvxquad/blob/master/matrix_geo_mean_hypo_cone.m)
-  * [op_rel_entr_epi_cone.m](https://github.com/hfawzi/cvxquad/blob/master/op_rel_entr_epi_cone.m)
-  * [quantum_cond_entr.m](https://github.com/hfawzi/cvxquad/blob/master/quantum_cond_entr.m)
-  * [quantum_entr.m](https://github.com/hfawzi/cvxquad/blob/master/quantum_entr.m)
-  * [quantum_rel_entr.m](https://github.com/hfawzi/cvxquad/blob/master/quantum_rel_entr.m)
-  * [rel_entr_quad.m](https://github.com/hfawzi/cvxquad/blob/master/rel_entr_quad.m)
-  * [trace_logm.m](https://github.com/hfawzi/cvxquad/blob/master/trace_logm.m)
-  * [trace_mpower.m](https://github.com/hfawzi/cvxquad/blob/master/trace_mpower.m)
-  * [cq_channel_capacity.m](https://github.com/hfawzi/cvxquad/blob/master/examples/cq_channel_capacity.m)
-  * [degradable_channels_capacity.m](https://github.com/hfawzi/cvxquad/blob/master/examples/degradable_channels_capacity.m)
-  * [entanglement_assisted_capacity.m](https://github.com/hfawzi/cvxquad/blob/master/examples/entanglement_assisted_capacity.m)
-  * [nearest_correlation_matrix.m](https://github.com/hfawzi/cvxquad/blob/master/examples/nearest_correlation_matrix.m)
-  * [rel_entr_entanglement.m](https://github.com/hfawzi/cvxquad/blob/master/examples/rel_entr_entanglement.m)
-  * [rel_entr_recovery.m](https://github.com/hfawzi/cvxquad/blob/master/examples/rel_entr_recovery.m)

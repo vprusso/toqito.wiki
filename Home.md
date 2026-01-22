@@ -8,4 +8,7 @@ Welcome to the |toqito⟩ wiki!
 
 **Research**: Check out how to apply |toqito⟩ to open problems in quantum information theory [here](https://github.com/vprusso/toqito/wiki/Research-open-problems-in-quantum-information-theory-using-%7Ctoqito%E2%9F%A9).
 
-*Note*: Project ideas for GSoC 2025 are available [here](https://github.com/vprusso/toqito/wiki/GSoC-2025-Projects). 
+*GSoC*: 
+
+[GSoC 2025](https://github.com/vprusso/toqito/wiki/GSoC-2025-Projects)
+[GSoC 2026](https://github.com/vprusso/toqito/wiki/GSoC-2026-Projects). 

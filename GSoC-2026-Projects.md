@@ -248,7 +248,7 @@
 
   ## Contact
 
-  - **Vincent Russo** - vrusso@gmail.com - [@vprusso](https://github.com/vprusso)
+  - **Vincent Russo** - [@vprusso](https://github.com/vprusso)
   - **Purva Thakre** - [@purva-thakre](https://github.com/purva-thakre)
 
   ---

@@ -1,7 +1,8 @@
   Welcome to the **toqito** Google Summer of Code 2026 project ideas page!
 
-  [toqito](https://github.com/vprusso/toqito) is an open-source Python library for studying quantum information theory. It provides numerical tools for working with quantum states, channels, measurements, and nonlocal games, with a focus on
-  semidefinite programming approaches.
+  [toqito](https://github.com/vprusso/toqito) is an open-source Python library for studying quantum information theory.
+  It provides numerical tools for working with quantum states, channels, measurements, and nonlocal games, with a focus
+  on semidefinite programming approaches.
 
   ## About toqito
 
@@ -16,6 +17,15 @@
 
   ---
 
+  ## AI Usage Policy
+
+  Contributors are expected to **disclose and cite any AI tools** (e.g., LLMs, code generation assistants) used in their
+   proposals and contributions. This includes AI-assisted code, documentation, or research. Final discretion on
+  acceptable AI usage is left to the project mentors. Undisclosed use of AI-generated content may result in
+  disqualification.
+
+  ---
+
   ## Project Ideas
 
   ### 1. Extensible Separability Testing Framework with New Criteria
@@ -23,17 +33,20 @@
   | | |
   |---|---|
   | **Difficulty** | Medium |
-  | **Project Length** | 225 hours |
+  | **Project Length** | 175 hours |
   | **Skills** | Python, linear algebra, convex optimization, quantum information theory |
   | **Mentors** | Vincent Russo, Purva Thakre |
 
   #### Description
 
-  Separability testing—determining whether a quantum state is entangled or separable—is a fundamental problem in quantum information theory. toqito's current `is_separable` function implements 13+ mathematical criteria from the literature, but
-   several known criteria remain unimplemented (tracked in issues [#1245](https://github.com/vprusso/toqito/issues/1245), [#1246](https://github.com/vprusso/toqito/issues/1246), [#1247](https://github.com/vprusso/toqito/issues/1247),
-  [#1251](https://github.com/vprusso/toqito/issues/1251)).
+  Separability testing—determining whether a quantum state is entangled or separable—is a fundamental problem in quantum
+   information theory. toqito's current `is_separable` function implements 13+ mathematical criteria from the
+  literature, but several known criteria remain unimplemented (tracked in issues
+  [#1245](https://github.com/vprusso/toqito/issues/1245), [#1246](https://github.com/vprusso/toqito/issues/1246),
+  [#1247](https://github.com/vprusso/toqito/issues/1247), [#1251](https://github.com/vprusso/toqito/issues/1251)).
 
-  This project will implement missing separability criteria while creating an extensible framework that allows researchers to easily add custom criteria.
+  This project will implement missing separability criteria while creating an extensible framework that allows
+  researchers to easily add custom criteria.
 
   #### Goals
 
@@ -70,16 +83,18 @@
   | | |
   |---|---|
   | **Difficulty** | Medium |
-  | **Project Length** | 225 hours |
+  | **Project Length** | 175 hours |
   | **Skills** | Linear algebra, convex optimization (CVXPY), quantum information theory |
   | **Mentors** | Vincent Russo, Purva Thakre |
 
   #### Description
 
-  Quantifying entanglement is essential for understanding quantum correlations and their applications in quantum computing and cryptography. While toqito provides some entanglement measures (concurrence, negativity, entanglement of formation),
-   many important measures used in current research are not yet implemented.
+  Quantifying entanglement is essential for understanding quantum correlations and their applications in quantum
+  computing and cryptography. While toqito provides some entanglement measures (concurrence, negativity, entanglement of
+   formation), many important measures used in current research are not yet implemented.
 
-  This project will significantly expand toqito's entanglement quantification toolkit with measures and witnesses commonly used in quantum information research.
+  This project will significantly expand toqito's entanglement quantification toolkit with measures and witnesses
+  commonly used in quantum information research.
 
   #### Goals
 
@@ -115,21 +130,24 @@
   | | |
   |---|---|
   | **Difficulty** | Medium |
-  | **Project Length** | 225 hours |
+  | **Project Length** | 175 hours |
   | **Skills** | Python, convex optimization (CVXPY/SDP), quantum information theory |
   | **Mentors** | Vincent Russo, Purva Thakre |
 
   #### Description
 
-  Quantum state distinguishability and exclusion are fundamental problems with direct applications to quantum cryptography, state tomography, and foundations of quantum mechanics. toqito has existing functionality for these problems, but the
-  interface is fragmented across multiple modules and lacks support for several important scenarios.
+  Quantum state distinguishability and exclusion are fundamental problems with direct applications to quantum
+  cryptography, state tomography, and foundations of quantum mechanics. toqito has existing functionality for these
+  problems, but the interface is fragmented across multiple modules and lacks support for several important scenarios.
 
-  This project will create a unified, comprehensive framework for studying discrimination and exclusion problems under various measurement constraints.
+  This project will create a unified, comprehensive framework for studying discrimination and exclusion problems under
+  various measurement constraints.
 
   #### Goals
 
   **Core improvements:**
-  - Consolidate the `state_distinguishability` interface to support global (positive), PPT, and separable measurement operators in a unified API
+  - Consolidate the `state_distinguishability` interface to support global (positive), PPT, and separable measurement
+  operators in a unified API
   - Optimize `symmetric_extension_hierarchy.py` for computational efficiency and memory usage
   - Support non-bipartite scenarios through dynamic system determination
 
@@ -160,22 +178,25 @@
 
   | | |
   |---|---|
-  | **Difficulty** | Medium-Hard |
-  | **Project Length** | 225 hours |
+  | **Difficulty** | Hard |
+  | **Project Length** | 350 hours |
   | **Skills** | Quantum information theory, strong linear algebra, familiarity with Bell inequalities |
   | **Mentors** | Vincent Russo, Purva Thakre |
 
   #### Description
 
-  Nonlocal games provide a framework for studying quantum correlations and their advantages over classical strategies. Self-testing uses optimal game strategies to certify quantum states and measurements in a device-independent manner—a
+  Nonlocal games provide a framework for studying quantum correlations and their advantages over classical strategies.
+  Self-testing uses optimal game strategies to certify quantum states and measurements in a device-independent manner—a
   crucial primitive for quantum cryptography.
 
-  This project will extend toqito's nonlocal games module with self-testing capabilities and device-independent certification tools.
+  This project will extend toqito's nonlocal games module with self-testing capabilities and device-independent
+  certification tools.
 
   #### Goals
 
   **Self-testing tools:**
-  - Implement self-testing verification: certify that strategies achieving optimal values must use specific states/measurements
+  - Implement self-testing verification: certify that strategies achieving optimal values must use specific
+  states/measurements
   - Tilted CHSH and other robust self-tests
   - Extraction maps for self-testing proofs
 
@@ -209,21 +230,25 @@
 
   Interested in contributing to toqito for GSoC 2026? Here's how to get started:
 
-  1. **Explore the codebase:** Clone [toqito](https://github.com/vprusso/toqito) and run the tests to familiarize yourself with the project structure.
+  1. **Explore the codebase:** Clone [toqito](https://github.com/vprusso/toqito) and run the tests to familiarize
+  yourself with the project structure.
 
-  2. **Read the documentation:** Visit [toqito.readthedocs.io](https://toqito.readthedocs.io) to understand the library's capabilities.
+  2. **Read the documentation:** Visit [toqito.readthedocs.io](https://toqito.readthedocs.io) to understand the
+  library's capabilities.
 
-  3. **Try the tutorials:** Work through the [examples](https://toqito.readthedocs.io/en/latest/tutorials.html) to see toqito in action.
+  3. **Try the tutorials:** Work through the [examples](https://toqito.readthedocs.io/en/latest/tutorials.html) to see
+  toqito in action.
 
   4. **Join the community:**
      - Open issues or discussions on [GitHub](https://github.com/vprusso/toqito/issues)
      - Check out existing issues labeled `good first issue`
 
-  5. **Make a contribution:** Submit a small PR to demonstrate your understanding of the codebase and development workflow.
+  5. **Make a contribution:** Submit a small PR to demonstrate your understanding of the codebase and development
+  workflow.
 
   ## Contact
 
-  - **Vincent Russo** - [@vprusso](https://github.com/vprusso)
+  - **Vincent Russo** - vrusso@gmail.com - [@vprusso](https://github.com/vprusso)
   - **Purva Thakre** - [@purva-thakre](https://github.com/purva-thakre)
 
   ---

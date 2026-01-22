@@ -10,5 +10,5 @@ Welcome to the |toqito⟩ wiki!
 
 *GSoC*: 
 
-[GSoC 2025](https://github.com/vprusso/toqito/wiki/GSoC-2025-Projects)
-[GSoC 2026](https://github.com/vprusso/toqito/wiki/GSoC-2026-Projects). 
+- [GSoC 2025](https://github.com/vprusso/toqito/wiki/GSoC-2025-Projects)
+- [GSoC 2026](https://github.com/vprusso/toqito/wiki/GSoC-2026-Projects). 

@@ -62,7 +62,7 @@
   - Rank vs marginal sufficient conditions
 
   **Framework improvements:**
-  - Create a `SeparabilityCriterion` base class enabling users to define and register custom criteria
+  - Create a `SeparabilityCriterion` base class enabling users to define and register custom criteria (involves major refactor of existing functionality)
   - Add configurable criterion selection (run specific tests, skip expensive ones)
   - Provide detailed result reporting indicating which criterion determined the outcome
   - Implement progress callbacks for long-running hierarchy tests

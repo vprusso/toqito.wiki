@@ -26,7 +26,7 @@
 
   ## GSoC 2026 Applications
   
-  toqito will participate in GSoC 2026 via [NumFOCUS](https://numfocus.org/programs/google-summer-code). We use the guide as described on [this page](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-contributors.md) to review the submitted GSoC proposals. 
+  toqito will participate in GSoC 2026 via [NumFOCUS](https://numfocus.org/programs/google-summer-code). We use the contributor's guide as described on [this page](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-contributors.md) to review the submitted GSoC proposals. 
 
 
   ---

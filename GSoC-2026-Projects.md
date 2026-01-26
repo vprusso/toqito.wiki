@@ -22,7 +22,12 @@
   Contributors are expected to **disclose and cite any AI tools** (e.g., LLMs, code generation assistants) used in their
    proposals and contributions. This includes AI-assisted code, documentation, or research. Final discretion on
   acceptable AI usage is left to the project mentors. Undisclosed use of AI-generated content may result in
-  disqualification.
+  disqualification. 
+
+  ## GSoC 2026 Applications
+  
+  toqito will participate in GSoC 2026 via [NumFOCUS](https://numfocus.org/programs/google-summer-code). We use the guide as described on [this page](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-contributors.md) to review the submitted GSoC proposals. 
+
 
   ---
 

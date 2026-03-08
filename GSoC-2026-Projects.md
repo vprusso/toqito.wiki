@@ -1,4 +1,9 @@
-  Welcome to the **toqito** Google Summer of Code 2026 project ideas page!
+:warning: toqito is no longer participating in GSoC 2026. 
+
+***
+
+
+Welcome to the **toqito** Google Summer of Code 2026 project ideas page!
 
   [toqito](https://github.com/vprusso/toqito) is an open-source Python library for studying quantum information theory.
   It provides numerical tools for working with quantum states, channels, measurements, and nonlocal games, with a focus

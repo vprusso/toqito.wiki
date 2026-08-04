@@ -309,8 +309,14 @@ Unsolved.
 **Description**:
 
 Given a set of $n$ quantum states, $\{\rho_1, \ldots, \rho_n\}$, we say that they are antidistinguishable if there
-exists a corresponding collection of measurements $\{M_1, \ldots, M_n\}$ such that $\langle \rho_i | M_j \rangle = 0$ for
-all $i \neq j$.
+exists a POVM $\{M_1, \ldots, M_n\}$ such that $\langle \rho_i, M_i \rangle = 0$ for every $i$. That is, whenever the
+measurement reports outcome $i$, the preparation $\rho_i$ is ruled out with certainty.
+
+**Scope.** Throughout this problem the states are **pure** and there are **no more states than the dimension**, i.e.
+$n \leq d$. This restriction is part of the problem as posed in the literature, and it matters: for $n > d$ a
+projective measurement on $\mathbb{C}^d$ has at most $d$ nonzero projectors, and separations are easy to produce (the
+three trine states in $d = 2$ are antidistinguishable by a POVM but by no projective measurement). Those $n > d$ cases
+say nothing about the question below.
 
 There exists a semidefinite program (SDP) whose optimal value determines whether a set of quantum states is
 antidistinguishable or not. This SDP is numerically implemented, for instance, in the toqito module in the
@@ -377,16 +383,50 @@ def qcqp_state_exclusion(vectors: list[np.ndarray]):
 Are POVMs equally powerful as projective measurements? That is, if you feed in a set of quantum states to either the SDP
 or QCQP above, will you obtain the same value?
 
-We shall restrict our attention to sets of $n$ states where each state is of dimension $d$. When $d=2$, POVMs and
-projective measurements are known to be equivalent (this is not trivial, but it's not hard to prove). When $d=3$, it is
-known that POVMs and projective measurements are equal as well:
-[arXiv:1702.06449v4](https://quantum-journal.org/papers/q-2019-01-25-117/).
+With $n \leq d$ pure states: for $d = 2$ POVMs and projective measurements are known to be equivalent (not trivial,
+but not hard to prove). For three pure states in three dimensions the same equivalence was proved analytically by
+Molina, [*POVMs are equivalent to projections for perfect state exclusion of three pure states in three dimensions*](https://quantum-journal.org/papers/q-2019-01-25-117/)
+([arXiv:1702.06449](https://arxiv.org/abs/1702.06449)). That paper also suggests QCQP as a route to generalizations,
+which is where the formulation below comes from.
 
-For $d > 3$, it is not known. 
+For $d > 3$, it is open. 
 
-**Approach:** 
+**Approach:**
 
-Generates a random collection of $n$ states, each of dimension $d$. It then runs the randomly generated set of states (using [`random_states`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_states.py)) through both the SDP and QCQP. If there is any non-negligable difference in the values, we found a counterexample. Otherwise, we keep running the code for a long time. 
+Generate a random collection of $n$ states of dimension $d$ (using
+[`random_states`](https://github.com/vprusso/toqito/blob/master/toqito/rand/random_states.py)), run them through both
+the SDP and the QCQP, and look for a difference in the optimal values.
+
+Three cautions, each of which has already cost time:
+
+1. **Keep $n \leq d$.** The QCQP above constrains $V$ to have $n$ orthonormal columns in $\mathbb{C}^d$, which is
+   infeasible when $n > d$. `SLSQP` does not report this usefully: for $n=5, d=4$ it returns a value of about $2.46$
+   with `success=False` and $\sum_i M_i$ having trace $10.3$ instead of $4$. Next to an SDP value of $0$ that looks
+   like an enormous counterexample and is only a failed solve. Always assert `res.success` and check
+   $\sum_i M_i = \mathbb{I}$ before believing a gap.
+
+2. **Random states are all easy.** For $n = d$ with Haar-random pure states, both the SDP and the projective problem
+   return $0$ at $d = 4$ and $d = 5$: the states are antidistinguishable both ways, so uniform random sampling
+   explores only the uninteresting region. A counterexample, if one exists, is a measure-zero or near-degenerate
+   configuration. Searching adversarially (maximize the projective value subject to the SDP value being $0$) is far
+   more likely to find something than uniform sampling.
+
+3. **A numerical gap is not a separation.** The SDP is convex, so its optimum is global. The projective problem is
+   not, so a local solver only ever gives an *upper* bound on the projective optimum. A run showing
+   `projective > SDP` is equally consistent with the optimizer having found a poor local minimum. Establishing a real
+   separation needs a *lower* bound on the projective optimum, via a moment/SoS (Lasserre) or noncommutative-SoS
+   relaxation, of the sort used in [arXiv:2608.01317](https://arxiv.org/abs/2608.01317) for the analogous Bell-scenario
+   separation. That certificate, not the numerical search, is the hard part.
+
+An equivalent and more convenient form of the projective problem: a projective measurement with $n$ outcomes on
+$\mathbb{C}^d$ is an orthogonal decomposition of $\mathbb{I}$ into $n$ projectors (some possibly zero). Writing an
+orthonormal basis $\{u_k\}$ and letting each $u_k$ be assigned to whichever outcome it is cheapest for, the optimum is
+
+$$\min_{U \ \text{unitary}} \ \sum_{k=1}^{d} \ \min_{j} \ u_k^* \rho_j u_k .$$
+
+In particular, perfect projective exclusion is possible exactly when there is an orthonormal basis in which **every**
+basis vector is orthogonal to **at least one** of the states. This avoids the infeasible-constraint trap in 1, since it
+is well posed for every $n$ and $d$.
 
 ### Status: ❓ 
 Unsolved.
